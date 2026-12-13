@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cierre · Diebold Inspector</title>
+<style>
+  :root {
+    --navy: #0a1e36; --navy2: #0d2b4e; --blue: #0071CE;
+    --gold: #FFC220; --gray: #f5f7fa; --text: #1f2937; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(ellipse at top, #0d2b4e 0%, #0a1e36 70%);
+    color: #fff; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .slide {
+    width: 100%; max-width: 1100px; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #0a1e36 0%, #0d2b4e 60%, #0071CE 100%);
+    border-radius: 20px; overflow: hidden; position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    padding: 48px 64px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .logo-mark {
+    width: 52px; height: 52px; background: var(--gold); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 26px; color: var(--navy);
+  }
+  .logo-text { font-size: 20px; font-weight: 700; }
+  .logo-sub { font-size: 11px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
+  .version { background: rgba(255,194,32,0.15); border: 1px solid var(--gold);
+    color: var(--gold); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .main { text-align: center; }
+  .main h1 { font-size: 56px; font-weight: 900; letter-spacing: -1px; margin-bottom: 8px; }
+  .main h1 span { color: var(--gold); }
+  .main .subtitle { font-size: 18px; opacity: 0.85; margin-bottom: 32px; }
+  .closing { font-size: 20px; font-weight: 600; opacity: 0.9; margin-top: 8px; letter-spacing: 0.3px; }
+  .highlights {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .hl {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 16px 12px; backdrop-filter: blur(6px);
+  }
+  .hl .n { font-size: 26px; font-weight: 900; color: var(--gold); }
+  .hl .l { font-size: 11px; opacity: 0.8; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px;
+  }
+  .contact { font-size: 12px; opacity: 0.8; line-height: 1.6; }
+  .contact strong { color: var(--gold); }
+  .url { font-size: 14px; font-weight: 700; color: var(--gold); }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+  .dot.active { background: var(--gold); width: 28px; border-radius: 5px; }
+  /* decorative */
+  .circle {
+    position: absolute; border-radius: 50%; opacity: 0.08;
+    background: var(--gold);
+  }
+  .c1 { width: 300px; height: 300px; top: -100px; right: -80px; }
+  .c2 { width: 200px; height: 200px; bottom: -60px; left: -40px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .slide { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="top">
+      <div class="logo">
+        <div class="logo-mark">D</div>
+        <div>
+          <div class="logo-text">Diebold Inspector</div>
+          <div class="logo-sub">Informe Técnico Digital de Mantención</div>
+        </div>
+      </div>
+      <span class="version">v1.6.1 · PWA</span>
+    </div>
+    <div class="main">
+      <h1>¡Gracias por su <span>atención!</span></h1>
+      <div class="subtitle">Sistema de Detección de Incendios y Audioevacuación · Digitalización completa en terreno</div>
+      <div class="closing">
+        Gracias por su tiempo y atención durante esta disertación.
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="contact">
+        <strong>Diebold Security</strong><br>
+        Soporte: +56 996309726 · guillermo.carrillo@dieboldsec.com<br>
+        Desarrollo: HTML5 · CSS3 · JavaScript · Firebase · PWA
+      </div>
+      <div style="text-align:right;">
+        <div class="url">diebold-inspector.web.app</div>
+        <div class="dots" style="justify-content:flex-end; margin-top:8px;">
+          <div class="dot"></div><div class="dot"></div><div class="dot active"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

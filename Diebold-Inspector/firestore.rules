@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Perfil de cada usuario
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Informes firmados (cualquier técnico autenticado puede leerlos/crearlos)
+    match /reports/{folio} {
+      allow read, create, update: if signedIn();
+    }
+
+    // Resumen para el dashboard
+    match /orders/{folio} {
+      allow read, create, update: if signedIn();
+    }
+
+    // Contador de folios consecutivos
+    match /counters/{doc} {
+      allow read, create, update: if signedIn();
+    }
+  }
+}

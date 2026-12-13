@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flyer · Diebold Inspector · Arquitectura POO</title>
+<style>
+  :root {
+    --navy: #0a1e36;
+    --navy2: #0d2b4e;
+    --blue: #0071CE;
+    --gold: #FFC220;
+    --gray: #f5f7fa;
+    --text: #1f2937;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0a1e36 0%, #0d2b4e 100%);
+    color: var(--text);
+    padding: 24px;
+    min-height: 100vh;
+  }
+  .flyer {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo {
+    width: 64px; height: 64px;
+    background: var(--gold);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 28px; color: var(--navy);
+  }
+  .header h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+  .header p { font-size: 14px; opacity: 0.85; margin-top: 4px; }
+  .badge {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .section { padding: 28px 40px; border-bottom: 1px solid #e5e7eb; }
+  .section:last-child { border-bottom: none; }
+  .section h2 {
+    font-size: 18px; color: var(--navy); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section h2::before {
+    content: ''; width: 6px; height: 22px; background: var(--gold); border-radius: 3px;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: var(--gray); border-radius: 10px; padding: 16px;
+    border-left: 4px solid var(--blue);
+  }
+  .card h3 { font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+  .card p, .card li { font-size: 12.5px; color: var(--text); line-height: 1.5; }
+  .card ul { list-style: none; padding-left: 0; }
+  .card ul li::before { content: '▸ '; color: var(--blue); font-weight: 700; }
+  .tree {
+    font-family: 'Consolas', monospace; font-size: 12px;
+    background: #0f172a; color: #e2e8f0;
+    padding: 18px 22px; border-radius: 10px; line-height: 1.6;
+  }
+  .tree .folder { color: var(--gold); font-weight: 700; }
+  .tree .file { color: #93c5fd; }
+  .tree .comment { color: #64748b; }
+  .poo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .poo-item {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff; border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .poo-item .icon { font-size: 26px; margin-bottom: 6px; }
+  .poo-item h4 { font-size: 13px; margin-bottom: 4px; }
+  .poo-item p { font-size: 11px; opacity: 0.85; }
+  .footer {
+    background: var(--gray); padding: 16px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--muted);
+  }
+  .footer strong { color: var(--navy); }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .flyer { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="flyer">
+    <div class="header">
+      <div class="logo">D</div>
+      <div>
+        <h1>Diebold Inspector</h1>
+        <p>PWA para digitalizar informes técnicos de mantención · Detección de incendios y audioevacuación</p>
+      </div>
+      <span class="badge">POO · Arquitectura</span>
+    </div>
+
+    <div class="section">
+      <h2>Paradigma: Programación Orientada a Objetos</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        El proyecto aplica POO mediante módulos encapsulados, estado centralizado y responsabilidades bien definidas.
+      </p>
+      <div class="poo-grid">
+        <div class="poo-item">
+          <div class="icon">📦</div>
+          <h4>Encapsulación</h4>
+          <p>Estado y lógica aislados en módulos (app.js, firebase-service.js). No hay variables globales sueltas.</p>
+        </div>
+        <div class="poo-item">
+          <div class="icon">🧩</div>
+          <h4>Modularidad</h4>
+          <p>Cada responsabilidad en su archivo: UI, estilos, lógica, nube, PWA, reglas.</p>
+        </div>
+        <div class="poo-item">
+          <div class="icon">🔄</div>
+          <h4>Estado centralizado</h4>
+          <p>Un único objeto <code>state</code> concentra usuario, formulario, matriz, firma, filtros y cola.</p>
+        </div>
+        <div class="poo-item">
+          <div class="icon">🗂️</div>
+          <h4>Abstracción</h4>
+          <p>La matriz se modela como filas × pisos × sectores, ocultando el detalle de renderizado.</p>
+        </div>
+        <div class="poo-item">
+          <div class="icon">🔗</div>
+          <h4>Composición</h4>
+          <p>Componentes reutilizables: modales, toasts, tarjetas de firma, celdas de matriz.</p>
+        </div>
+        <div class="poo-item">
+          <div class="icon">🛡️</div>
+          <h4>Responsabilidad única</h4>
+          <p>firebase-service.js solo habla con Firebase; app.js solo orquesta la UI y el flujo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Estructura del proyecto (carpetas y archivos)</h2>
+      <div class="tree">
+<span class="folder">Proyecto predeterminado/</span>
+├── <span class="file">index.html</span>            <span class="comment"># 5 pantallas + modales</span>
+├── <span class="file">manifest.webmanifest</span>     <span class="comment"># metadatos PWA</span>
+├── <span class="file">sw.js</span>                 <span class="comment"># Service Worker (caché)</span>
+├── <span class="file">firestore.rules</span>        <span class="comment"># seguridad de datos</span>
+├── <span class="file">firebase.json</span>          <span class="comment"># despliegue</span>
+├── <span class="file">README.md</span>
+├── <span class="folder">assets/</span>
+│   ├── <span class="folder">css/</span>
+│   │   └── <span class="file">styles.css</span>        <span class="comment"># diseño corporativo + print/PDF</span>
+│   ├── <span class="folder">js/</span>
+│   │   ├── <span class="file">app.js</span>          <span class="comment"># lógica principal (3300+ líneas)</span>
+│   │   └── <span class="file">firebase-service.js</span> <span class="comment"># capa de nube</span>
+│   ├── <span class="folder">icons/</span>              <span class="comment"># logo Diebold, iconos PWA</span>
+│   └── <span class="folder">vendor/</span>
+│       └── <span class="file">html2pdf.bundle.min.js</span> <span class="comment"># generador de PDF</span>
+└── <span class="folder">docs/</span>                  <span class="comment"># HU, informe técnico, trazabilidad</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Arquitectura en capas</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Presentación</h3>
+          <p><code>index.html</code> + <code>styles.css</code><br>5 pantallas, modales, formularios y matriz.</p>
+        </div>
+        <div class="card">
+          <h3>Lógica</h3>
+          <p><code>app.js</code><br>Estado, router, validaciones, matriz, firma, PDF, dashboard, offline.</p>
+        </div>
+        <div class="card">
+          <h3>Nube</h3>
+          <p><code>firebase-service.js</code><br>Auth, Firestore, folios transaccionales, guardado.</p>
+        </div>
+        <div class="card">
+          <h3>PWA</h3>
+          <p><code>sw.js</code> + manifest<br>Caché, instalación, modo offline.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Datos y persistencia</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>localStorage</h3>
+          <ul>
+            <li>Borrador de la pauta</li>
+            <li>Órdenes de servicio</li>
+            <li>Contador local de folios</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>IndexedDB</h3>
+          <ul>
+            <li>Cola offline cifrada</li>
+            <li>AES-256-GCM + PBKDF2</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cloud Firestore</h3>
+          <ul>
+            <li><code>reports/{folio}</code></li>
+            <li><code>orders/{folio}</code></li>
+            <li><code>counters/reports</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Seguridad</h3>
+          <ul>
+            <li>Firebase Auth (correo/clave)</li>
+            <li>Reglas Firestore autenticadas</li>
+            <li>PIN + OTP opcional</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Diebold Inspector</strong> · PWA · v1.6.1</div>
+      <div>URL: diebold-inspector.web.app · Docs: /docs</div>
+    </div>
+  </div>
+</body>
+</html>

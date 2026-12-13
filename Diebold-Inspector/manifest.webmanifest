@@ -1,0 +1,45 @@
+{
+  "name": "Informe Técnico Digital de Mantención: Sistema de Detección de Incendios y Audioevacuación",
+  "short_name": "Diebold Inspector",
+  "description": "Digitalización del informe técnico de mantención de sistemas de detección de incendios y audioevacuación — Diebold Security.",
+  "lang": "es-CL",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fa",
+  "theme_color": "#0071ce",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nuevo informe técnico",
+      "short_name": "Informe",
+      "url": "./index.html#pauta",
+      "description": "Abrir el informe técnico de inspección"
+    },
+    {
+      "name": "Dashboard administrativo",
+      "short_name": "Dashboard",
+      "url": "./index.html#dashboard",
+      "description": "Ver órdenes y facturación"
+    }
+  ]
+}

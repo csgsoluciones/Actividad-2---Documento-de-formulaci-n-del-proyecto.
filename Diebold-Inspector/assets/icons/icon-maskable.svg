@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Diebold Security">
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14939a"/>
+      <stop offset=".55" stop-color="#0f767d"/>
+      <stop offset="1" stop-color="#0a5c63"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#071c30"/>
+  <rect x="146" y="146" width="220" height="220" rx="44" fill="url(#mark)"/>
+  <path d="M146 366V190a44 44 0 0 1 44-44h176z" fill="#ffffff" opacity=".07"/>
+  <path d="M366 190v132a44 44 0 0 1-44 44H146z" fill="#000000" opacity=".08"/>
+  <circle cx="256" cy="243" r="40" fill="#ffffff"/>
+  <path d="M230 270h52l15 55h-82z" fill="#ffffff"/>
+</svg>
